@@ -237,6 +237,16 @@ export const T = {
     'Kérdésed van az extrákról? (Torta, csokoládé, virág és egyéb plusz kívánságok telefonon egyeztetve lehetségesek.) Hívj minket:',
     'Questions about the extras? (Cake, chocolate, flowers and other special requests can be arranged by phone.) Call us:'
   ),
+  // ---------- mi hiányzik a foglaláshoz ----------
+  hianyCim2: S('A foglalás elküldéséhez még ez hiányzik:', 'To send the booking we still need:'),
+  hianyIdopont: S('válassz foglalható időpontot', 'choose an available date'),
+  hianyNev: S('a neved', 'your name'),
+  hianyEmail: S('érvényes e-mail cím', 'a valid email address'),
+  hianyTelefon: S('telefonszám', 'a phone number'),
+  hianySzlaNev: S('a számlázási név', 'the billing name'),
+  hianyCim: S('a számlázási cím (irányítószám, város, utca, ország)', 'the billing address (postcode, city, street, country)'),
+  hianyAszf: S('az ÁSZF elfogadása', 'acceptance of the Terms'),
+
   // ---------- kuponkód és ajándékutalvány ----------
   kuponCim: S('Kuponkód vagy ajándékutalvány', 'Coupon or gift voucher'),
   kuponHely: S('SZL-XXXX-XXXX', 'SZL-XXXX-XXXX'),

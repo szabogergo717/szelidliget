@@ -535,7 +535,26 @@ section { padding: 92px 0; }
 /* ---------- foglalás ---------- */
 .panel { display: grid; grid-template-columns: 1.45fr 1fr; border: 1px solid var(--line); }
 .panel-main { padding: 40px 44px; }
-.panel-side { padding: 40px; background: var(--cream-2); border-left: 1px solid var(--line-soft); }
+/* Az összesítő a fizetés gombbal együtt KÖVETI a görgetést.
+   Enélkül a gomb a jobb oldali oszlop tetején marad, és mire a
+   vendég a lap alján lévő számlázási címet kitölti, már rég kigörgött
+   a képernyőből — nem találja, és azt hiszi, nincs is.
+
+   A `start` igazítás kell: alapértelmezésben a rácselem magassága az
+   oszlopéhoz igazodna, és egy teljes magasságú elemen a sticky nem
+   tud elmozdulni. */
+.panel { align-items: start; }
+.panel-side {
+  padding: 40px;
+  background: var(--cream-2);
+  border-left: 1px solid var(--line-soft);
+  position: sticky;
+  /* A ragadós fejléc alá, egy kis levegővel. */
+  top: 78px;
+  /* Ha az összesítő magasabb lenne a képernyőnél, görgethető marad. */
+  max-height: calc(100vh - 96px);
+  overflow-y: auto;
+}
 .row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 20px; }
 .field { display: flex; flex-direction: column; gap: 7px; }
 .field label {
@@ -596,7 +615,15 @@ section { padding: 92px 0; }
 .side-note { font-size: 13.5px; color: var(--slate-soft); margin-top: 18px; line-height: 1.55; }
 @media (max-width: 940px) {
   .panel { grid-template-columns: 1fr; }
-  .panel-side { border-left: none; border-top: 1px solid var(--line-soft); }
+  /* Telefonon egymás alá kerülnek, ott a ragadás csak útban lenne:
+     az összesítő az űrlap után jön, a gomb a lap alján — ott keresi. */
+  .panel-side {
+    border-left: none;
+    border-top: 1px solid var(--line-soft);
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
   .row { grid-template-columns: 1fr; }
   .panel-main { padding: 30px 26px; }
 }
@@ -1733,3 +1760,21 @@ details p { margin-top: 12px; color: var(--slate-soft); font-size: 16px; max-wid
   .ua-lista { grid-template-columns: 1fr; gap: 2px 0; }
   .ua-lista dd { margin-bottom: 8px; }
 }
+
+/* ---------- mi hiányzik a foglaláshoz ----------
+   Egy kiszürkített gomb, ami nem mondja meg, miért nem él, a
+   leggyakoribb oka annak, hogy valaki feladja a foglalást. */
+.hianyzik {
+  margin: 14px 0 0;
+  padding: 14px 18px;
+  background: rgba(169, 114, 49, .07);
+  border-left: 3px solid var(--ochre);
+  font-family: var(--sans);
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--slate);
+}
+.hianyzik strong { display: block; margin-bottom: 6px; font-weight: 600; }
+.hianyzik ul { margin: 0; padding-left: 18px; }
+.hianyzik li { margin-bottom: 2px; color: var(--slate-soft); }
+.hianyzik li::marker { color: var(--ochre-light); }

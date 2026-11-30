@@ -214,6 +214,30 @@ export default function FoglaloUrlap({
   const kuldheto =
     Boolean(ar?.foglalhato) && adatokKeszek && aszf && !kuldes && !tolt;
 
+  /**
+   * Mi hiányzik még a küldéshez.
+   *
+   * Egy kiszürkített gomb, ami nem mondja meg, miért nem él, a
+   * leggyakoribb oka annak, hogy valaki feladja a foglalást. Ezért
+   * tételesen felsoroljuk, mit kell még kitölteni — és csak akkor,
+   * ha a vendég már elkezdte (nem ugrik az arcába üres űrlapon).
+   */
+  const mitKerunk: string[] = [];
+  if (!tolt && ar && !ar.foglalhato) {
+    // Ezt az árdoboz hibalistája amúgy is kiírja, itt csak jelezzük.
+    mitKerunk.push(T.hianyIdopont[nyelv]);
+  }
+  if (nev.trim().length <= 1) mitKerunk.push(T.hianyNev[nyelv]);
+  if (!emailErvenyes) mitKerunk.push(T.hianyEmail[nyelv]);
+  if (!telefonErvenyes) mitKerunk.push(T.hianyTelefon[nyelv]);
+  if (!szlaSajat && szlaNev.trim().length <= 1) mitKerunk.push(T.hianySzlaNev[nyelv]);
+  if (!cimKesz) mitKerunk.push(T.hianyCim[nyelv]);
+  if (!aszf) mitKerunk.push(T.hianyAszf[nyelv]);
+
+  /** Elkezdte-e már kitölteni? Üres űrlapon nem figyelmeztetünk. */
+  const elkezdte =
+    nev.trim().length > 0 || email.trim().length > 0 || telefon.trim().length > 0;
+
   // Ha bármelyik extrához van kép, a többi ugyanakkora helyet hagy ki,
   // hogy a nevek egy vonalban kezdődjenek.
   const extraKepVan = extrak.some((x) => vanKep(`extrak/${x.slug}`));
@@ -706,9 +730,6 @@ export default function FoglaloUrlap({
           </span>
         </label>
 
-        {!aszf && adatokKeszek && Boolean(ar?.foglalhato) && (
-          <div className="notice warn">{T.aszfKotelezo[nyelv]}</div>
-        )}
 
         {uzenet && (
           <div className={`notice ${uzenet.stilus}`} role="status" aria-live="polite">
@@ -777,6 +798,19 @@ export default function FoglaloUrlap({
         )}
 
         <p className="side-note">{T.fizetesiTajekoztato[nyelv]}</p>
+
+        {/* Ha a gomb nem él, itt áll, hogy miért. Enélkül a vendég
+            csak egy halott gombot lát, és feladja. */}
+        {!kuldheto && !kuldes && elkezdte && mitKerunk.length > 0 && (
+          <div className="hianyzik">
+            <strong>{T.hianyCim2[nyelv]}</strong>
+            <ul>
+              {mitKerunk.map((h) => (
+                <li key={h}>{h}</li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         <button
           type="submit"
